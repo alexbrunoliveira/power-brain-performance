@@ -1,0 +1,8 @@
+.vercel/
+node_modules/
+fonte/prints/
+fonte/prints_v2/
+fonte/novas_fotos/prints/
+fonte/flow_raw/
+fonte/tmp_frames/
+*.mp4
