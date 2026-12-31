@@ -363,7 +363,7 @@
     window.Rolar ? window.Rolar(raiz) : raiz.scrollIntoView({ behavior: "smooth" });
   });
 
-  window.Montador = { sortear, irPara, estado };
+  window.Montador = { sortear, irPara, estado, resumo: textoResumo, preenchidos: contarPreenchidos };
   renderEtapas();
   renderCorpo();
   renderPalco(false);

@@ -100,28 +100,25 @@
     });
   }
 
-  // Botão flutuante de WhatsApp: some sobre abertura, montador, vitrine, formulário e rodapé
+  // Botão flutuante de WhatsApp / Assistente Power Brain: sempre acessível
   const whats = document.querySelector(".whats");
   const formEl = document.querySelector(".form");
-  const ocultarEm = [formEl, document.querySelector("#monte"), document.querySelector(".cine"), document.querySelector(".casa"), document.querySelector(".rodape")].filter(Boolean);
-  const visiveis = new Set();
-  const syncWhats = () => whats && whats.classList.toggle("visivel", !visiveis.size);
-  const ioW = new IntersectionObserver((es) => {
-    es.forEach((e) => (e.isIntersecting ? visiveis.add(e.target) : visiveis.delete(e.target)));
-    syncWhats();
-  }, { rootMargin: "-20% 0px -10% 0px" });
-  ocultarEm.forEach((el) => ioW.observe(el));
+  if (whats) whats.classList.add("visivel");
 
   // Menu mobile com cortina animada
   const topo = document.querySelector(".topo");
   const menu = document.querySelector(".menu");
   const menuBtn = document.querySelector(".menu-botao");
+  const menuBtnTxt = menuBtn && menuBtn.querySelector(".menu-botao-txt");
   if (menu && menuBtn) {
     const toggle = (abrir) => {
       menu.classList.toggle("aberto", abrir);
       topo.classList.toggle("menu-aberto", abrir);
+      document.body.classList.toggle("menu-aberto", abrir);
       menuBtn.setAttribute("aria-expanded", String(abrir));
-      menuBtn.textContent = abrir ? "Fechar" : "Menu";
+      menuBtn.setAttribute("aria-label", abrir ? "Fechar menu" : "Abrir menu");
+      if (menuBtnTxt) menuBtnTxt.textContent = abrir ? "Fechar" : "Menu";
+      else menuBtn.textContent = abrir ? "Fechar" : "Menu";
     };
     menuBtn.addEventListener("click", () => toggle(!menu.classList.contains("aberto")));
     menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => toggle(false)));

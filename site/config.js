@@ -7,6 +7,21 @@ window.SITE = {
     mensagem: "Olá! Vi o site da Power Brain Performance e quero agendar uma aula experimental.",
   },
 
+  crm: {
+    apiBase: "/api/crm",
+    clientId: "YqpFEar8lxwdaQTcJMFA",
+    nomeBot: "Power Brain",
+    subtitulo: "Assistente · Agenda em tempo real",
+    logo: "assets/logo-alpha.png",
+    servicos: [
+      { id: "Aula Experimental", label: "Aula Experimental", tag: "1ª visita" },
+      { id: "Treino Integrado (Físico + Cognitivo)", label: "Treino Integrado", tag: "Completo" },
+      { id: "Jovens Atletas", label: "Jovens Atletas", tag: "Base & Reação" },
+      { id: "Recovery & Mobilidade", label: "Recovery & Mobilidade", tag: "Recuperação" },
+      { id: "TotalPass / Wellhub", label: "TotalPass / Wellhub", tag: "Convênio" },
+    ],
+  },
+
   contato: {
     email: "contato@powerbrainperformance.com.br",
     web3formsChave: "",

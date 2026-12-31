@@ -1,5 +1,15 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "outputDirectory": "site",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/api/crm",
+      "destination": "https://bot-atendimento-pode-manter-esse-me.vercel.app/api/public/chat/YqpFEar8lxwdaQTcJMFA"
+    },
+    {
+      "source": "/api/crm/:path*",
+      "destination": "https://bot-atendimento-pode-manter-esse-me.vercel.app/api/public/chat/YqpFEar8lxwdaQTcJMFA/:path*"
+    }
+  ]
 }
