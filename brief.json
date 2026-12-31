@@ -1,34 +1,45 @@
 {
   "nome": "Power Brain Performance",
   "slug": "power-brain-performance",
-  "negocio": "Academia de treinamento físico, cognitivo e recuperação com turmas exclusivas de até 4 pessoas por horário, localizada no Tatuapé, São Paulo (Rua Itapura, 756).",
+  "negocio": "Academia de treinamento físico, cognitivo e recuperação com turmas de até 4 pessoas por horário, localizada no Tatuapé, São Paulo (Rua Itapura, 756).",
   "publico": "Jovens atletas e praticantes que buscam evolução física e mental com atenção individualizada, no Tatuapé e região, São Paulo.",
+  "acao": "agendar",
   "identidade": {
     "cores": {
-      "fundo": "#0a0a0a",
-      "texto": "#ffffff",
-      "acento": "#0066ff"
+      "fundo": "#0a0b0d",
+      "texto": "#eef1f5",
+      "acento": "#3b8bff"
     },
     "fontes": {
-      "titulo": "Space Grotesk",
+      "titulo": "Albert Sans",
       "texto": "Archivo"
     },
     "clima": [
-      "escuro",
-      "tecnológico",
-      "esportivo",
-      "preciso"
+      "focado",
+      "de treino",
+      "sob pressão"
     ],
     "tema": "escuro"
   },
-  "logo": "",
+  "logo": "site/assets/logo-alpha.png",
+  "material_real": {
+    "fotos_proprias": "site/assets/img/sem_fundo/10_local_academia_equipamentos.webp",
+    "cardapio": "Treinamento Físico, Treinamento Cognitivo, Recovery",
+    "precos": {},
+    "horarios": "",
+    "endereco": "Rua Itapura, 756, Tatuapé, São Paulo, SP",
+    "numeros_reais": [
+      "4 pessoas",
+      "756"
+    ]
+  },
   "copy": {
-    "frase_abertura": "Corpo no limite. Mente à frente.",
+    "frase_abertura": "Corpo no limite, mente à frente",
     "diferenciais": [
-      "Turmas exclusivas de até 4 pessoas",
-      "Treino físico + estímulo cognitivo + recuperação integrados",
+      "Turmas de até 4 pessoas por horário",
+      "Treino físico, estímulo cognitivo e recuperação integrados",
       "Aceita TotalPass e Wellhub",
-      "Rua Itapura, 756 — Tatuapé, São Paulo"
+      "Rua Itapura, 756, Tatuapé, São Paulo"
     ],
     "textos_prontos": "Serviços: Treinamento Físico, Treinamento Cognitivo e Recovery (recuperação).",
     "depoimentos_reais": []
@@ -43,18 +54,34 @@
   },
   "email_contato": "contato@powerbrainperformance.com.br",
   "secoes": [
-    "hero",
-    "sobre",
-    "metodologia",
-    "modalidades",
-    "convenios",
-    "estrutura",
-    "depoimentos",
-    "contato"
+    "abertura",
+    "frase",
+    "lista: pilares",
+    "dupla: estação",
+    "passos: convênios",
+    "perguntas",
+    "visita"
   ],
-  "conceito": "Cada frame acompanha um jovem atleta em reação sob pressão — do foco inicial ao estímulo cognitivo nas luzes até a precisão da execução.",
+  "direcao": {
+    "negocio": "Treino físico, cognitivo e recovery em turmas de até 4 pessoas na Rua Itapura, 756, Tatuapé, SP",
+    "acao": "Agendar aula experimental pelo WhatsApp ou formulário",
+    "carater": "Focado, de treino, sob pressão",
+    "mundo": "Grama sintética, luzes de reação acesas, uniforme preto, quadra coberta, refletores",
+    "momento": "Filme contínuo da evolução do atleta na rolagem e estação completa sem moldura",
+    "assinatura": "Até 4 alunos por horário"
+  },
+  "conceito": "Menino em drill nas luzes sobre grama sintética → passagem de luz até adolescente driblando no futsal → clarão de refletor até jogador profissional no estádio à noite.",
+  "midia": {
+    "video": "pronto",
+    "video_arquivo": "fonte/abertura-gemini-bruta.mp4",
+    "fotos": [
+      "proprias"
+    ],
+    "fotos_pasta": "site/assets/img/sem_fundo",
+    "ideia": "Atleta jovem treinando, a câmera se aproxima e ele vira adolescente com camisa de futsal, e mais um pouco vira um profissional de futebol."
+  },
   "modelos": {
-    "video": "local (WhatsApp Video 2026-12-27 at 14.56.03.mp4)",
-    "imagem": "local / sem geração paga"
+    "video": "pronto (gemini_generated_video_03a82312.mp4)",
+    "imagem": "acervo próprio (estação completa)"
   }
 }
