@@ -172,6 +172,8 @@
     },
     horarios: [],
     whatsappUrl: "",
+    leadId: "",
+    promessaCaptura: null,
     runId: 0,
   };
 
@@ -339,11 +341,40 @@
     configurarBarra(true, { type: "tel", inputMode: "tel", placeholder: "(11) 99999-9999" });
   };
 
+  const capturarLeadInicial = (rid) => {
+    const utms = obterUtms();
+    const payload = {
+      name: st.lead.nome,
+      phone: st.lead.telefone,
+      serviceInterest: st.lead.servico || "Sessão Power Brain",
+      notes: st.lead.protocoloMontador || "Lead capturado após informar WhatsApp no assistente",
+      ...utms,
+    };
+    const p = fetch(`${API_BASE}/submit`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(payload),
+    })
+      .then((r) => (r.ok ? r.json().catch(() => null) : null))
+      .then((data) => {
+        if (rid === st.runId && data && data.ok && data.leadId) {
+          st.leadId = String(data.leadId);
+          if (data.whatsappUrl && !st.whatsappUrl) st.whatsappUrl = data.whatsappUrl;
+        }
+      })
+      .catch(() => {});
+    st.promessaCaptura = p;
+    return p;
+  };
+
   const avancarAposTelefone = async (telefone) => {
     const rid = st.runId;
     st.lead.telefone = telefone;
     addMsg("user", telefone);
     configurarBarra(false);
+
+    // Captura imediata no CRM assim que o visitante informa o telefone
+    capturarLeadInicial(rid);
 
     const agendaAtiva = st.crmConfig ? st.crmConfig.agendaEnabled !== false : true;
     if (!agendaAtiva) {
@@ -568,8 +599,15 @@
     configurarBarra(false);
     mostrarDigitando(true);
 
+    // Aguarda captura inicial (se ainda em voo) para atualizar o mesmo lead sem duplicar
+    if (st.promessaCaptura) {
+      await st.promessaCaptura;
+      if (rid !== st.runId) return;
+    }
+
     const utms = obterUtms();
     const payload = {
+      leadId: st.leadId || undefined,
       name: st.lead.nome,
       phone: st.lead.telefone,
       serviceInterest: st.lead.servico || "Sessão Power Brain",
@@ -661,6 +699,8 @@
     st.lead = { servico: "", nome: "", telefone: "", data: "", periodo: "Todos", horario: "", notas: "", protocoloMontador: "" };
     st.horarios = [];
     st.whatsappUrl = "";
+    st.leadId = "";
+    st.promessaCaptura = null;
     elMsgs.innerHTML = "";
     elStage.innerHTML = "";
     configurarBarra(false);
