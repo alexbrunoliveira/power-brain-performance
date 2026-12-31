@@ -7,6 +7,7 @@
   const LOGO_SRC = CRM.logo || "assets/logo-alpha.png";
   const BOT_NOME = CRM.nomeBot || "Power Brain";
   const BOT_SUB = CRM.subtitulo || "Assistente · Agenda em tempo real";
+  const ATRASO_RESPOSTA_MS = 3000;
 
   const trigger = document.querySelector("[data-bot-trigger]");
   if (!trigger) return;
@@ -215,7 +216,7 @@
     rolarFim();
   };
 
-  const botFalar = async (texto, atraso = 340, runId = st.runId) => {
+  const botFalar = async (texto, atraso = ATRASO_RESPOSTA_MS, runId = st.runId) => {
     mostrarDigitando(true);
     await new Promise((r) => setTimeout(r, atraso));
     if (runId !== st.runId) return;
@@ -323,7 +324,7 @@
     st.lead.servico = servico;
     elStage.innerHTML = "";
     addMsg("user", servico);
-    await botFalar("Excelente escolha! Para registrar seu atendimento, qual é o seu nome?", 320, rid);
+    await botFalar("Excelente escolha! Para registrar seu atendimento, qual é o seu nome?", ATRASO_RESPOSTA_MS, rid);
     if (rid !== st.runId) return;
     st.passo = "nome";
     configurarBarra(true, { type: "text", placeholder: "Digite seu nome completo..." });
@@ -335,7 +336,7 @@
     addMsg("user", nome);
     configurarBarra(false);
     const primeiroNome = nome.split(/\s+/)[0];
-    await botFalar(`Prazer, ${primeiroNome}! Qual é o seu WhatsApp com DDD?`, 320, rid);
+    await botFalar(`Prazer, ${primeiroNome}! Qual é o seu WhatsApp com DDD?`, ATRASO_RESPOSTA_MS, rid);
     if (rid !== st.runId) return;
     st.passo = "telefone";
     configurarBarra(true, { type: "tel", inputMode: "tel", placeholder: "(11) 99999-9999" });
@@ -382,7 +383,7 @@
       return;
     }
 
-    await botFalar("Quer já consultar os horários livres na nossa agenda (turmas de até 4 alunos)?", 340, rid);
+    await botFalar("Quer já consultar os horários livres na nossa agenda (turmas de até 4 alunos)?", ATRASO_RESPOSTA_MS, rid);
     if (rid !== st.runId) return;
     st.passo = "agendar";
     elStage.innerHTML = `
@@ -403,7 +404,7 @@
         elStage.innerHTML = "";
         if (btn.dataset.agendar === "sim") {
           addMsg("user", "Sim, ver horários livres");
-          await botFalar("Qual dia fica melhor para você?", 280, rid);
+          await botFalar("Qual dia fica melhor para você?", ATRASO_RESPOSTA_MS, rid);
           if (rid !== st.runId) return;
           renderEtapaData();
         } else {
@@ -571,7 +572,7 @@
   };
 
   const pedirNotas = async (rid) => {
-    await botFalar("Quer adicionar alguma observação? (ex: idade do atleta, objetivo ou convênio TotalPass/Wellhub)", 300, rid);
+    await botFalar("Quer adicionar alguma observação? (ex: idade do atleta, objetivo ou convênio TotalPass/Wellhub)", ATRASO_RESPOSTA_MS, rid);
     if (rid !== st.runId) return;
     st.passo = "notas";
     elStage.innerHTML = `
@@ -593,6 +594,12 @@
 
   const enviarParaCRM = async (obsTexto) => {
     const rid = st.runId;
+    const inicioEnvio = Date.now();
+    const aguardarMinimo = async () => {
+      const restante = ATRASO_RESPOSTA_MS - (Date.now() - inicioEnvio);
+      if (restante > 0) await new Promise((r) => setTimeout(r, restante));
+    };
+
     st.passo = "enviando";
     st.lead.notas = [st.lead.protocoloMontador, obsTexto].filter(Boolean).join(" | ");
     elStage.innerHTML = "";
@@ -624,6 +631,7 @@
         body: JSON.stringify(payload),
       });
       const data = await r.json().catch(() => ({}));
+      await aguardarMinimo();
       if (rid !== st.runId) return;
       mostrarDigitando(false);
 
@@ -642,6 +650,7 @@
       st.whatsappUrl = data.whatsappUrl || montarLinkWhatsFallback(st.lead);
       finalizarSucesso(true);
     } catch {
+      await aguardarMinimo();
       if (rid !== st.runId) return;
       mostrarDigitando(false);
       st.whatsappUrl = montarLinkWhatsFallback(st.lead);
@@ -706,9 +715,9 @@
     configurarBarra(false);
 
     carregarConfigCRM();
-    await botFalar(`${saudacao()}! Bem-vindo à Power Brain Performance.`, 240, rid);
+    await botFalar(`${saudacao()}! Bem-vindo à Power Brain Performance.`, ATRASO_RESPOSTA_MS, rid);
     if (rid !== st.runId) return;
-    await botFalar("Sou o assistente oficial da unidade Tatuapé. Como posso te ajudar hoje?", 360, rid);
+    await botFalar("Sou o assistente oficial da unidade Tatuapé. Como posso te ajudar hoje?", ATRASO_RESPOSTA_MS, rid);
     if (rid !== st.runId) return;
     renderEtapaServico();
   };
