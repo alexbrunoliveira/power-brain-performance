@@ -5,11 +5,11 @@
   "rewrites": [
     {
       "source": "/api/crm",
-      "destination": "https://bot-atendimento-pode-manter-esse-me.vercel.app/api/public/chat/YqpFEar8lxwdaQTcJMFA"
+      "destination": "https://oliveira-crm-hub.vercel.app/api/public/chat/YqpFEar8lxwdaQTcJMFA"
     },
     {
       "source": "/api/crm/:path*",
-      "destination": "https://bot-atendimento-pode-manter-esse-me.vercel.app/api/public/chat/YqpFEar8lxwdaQTcJMFA/:path*"
+      "destination": "https://oliveira-crm-hub.vercel.app/api/public/chat/YqpFEar8lxwdaQTcJMFA/:path*"
     }
   ]
 }
