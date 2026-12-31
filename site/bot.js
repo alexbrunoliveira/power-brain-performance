@@ -146,6 +146,7 @@
   document.body.appendChild(janela);
 
   const elCorpo = janela.querySelector("[data-bot-corpo]");
+  const elSub = janela.querySelector(".pb-bot-sub");
   const elMsgs = janela.querySelector("[data-bot-msgs]");
   const elStage = janela.querySelector("[data-bot-stage]");
   const elForm = janela.querySelector("[data-bot-form]");
@@ -204,6 +205,10 @@
 
   const mostrarDigitando = (ativo) => {
     const atual = elMsgs.querySelector(".pb-digitando");
+    if (elSub) {
+      elSub.textContent = ativo ? "Digitando..." : BOT_SUB;
+      elSub.classList.toggle("is-digitando", !!ativo);
+    }
     if (!ativo) { if (atual) atual.remove(); return; }
     if (atual) return;
     const el = document.createElement("div");
