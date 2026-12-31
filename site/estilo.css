@@ -704,9 +704,76 @@ html[data-topo="gelo"] .botao--topo, html[data-topo="ciano"] .botao--topo { --b-
 
 /* ── Responsivo ─────────────────────────────────────────────────────────── */
 @media (max-width: 1000px) {
-  .montador { grid-template-columns: minmax(0, 1fr); height: auto; }
-  .montador-palco { order: -1; min-height: 48svh; }
-  .montador-painel { padding: var(--e5) var(--gutter) var(--e7); }
+  .montador { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; min-height: auto; height: auto; }
+  .montador-palco {
+    order: -1;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    height: clamp(248px, 35svh, 300px);
+    min-height: 0;
+    border-bottom: 1px solid var(--linha-forte);
+    box-shadow: 0 12px 28px rgb(0 0 0 / 0.55);
+  }
+  .palco-tremor {
+    padding: calc(var(--topo-h) + 2px) 14px 8px;
+    align-content: center;
+  }
+  .palco-palavra { font-size: 28vw; top: 52%; }
+  .palco-estacao { gap: 6px; width: 100%; }
+  .estacao-mapa { width: min(260px, 68vw); }
+  .estacao-ponto { width: 22px; height: 22px; }
+  .estacao-ponto i { width: 8px; height: 8px; }
+  .estacao-ponto span { display: none; }
+
+  /* HUD ultra-compacto em 1 linha fixa dentro do palco sticky no celular */
+  .hud-sessao {
+    padding: 7px 12px;
+    border-radius: 12px;
+    gap: 0;
+    width: min(350px, 100%);
+  }
+  .hud-topo { display: none; }
+  .hud-barras { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .hud-metrica { gap: 3px; }
+  .hud-metrica-topo { font-size: 10px; }
+  .hud-metrica-topo b { font-size: 12px; }
+  .hud-trilho { height: 4px; }
+
+  .palco-sorte {
+    right: 12px; bottom: auto; top: calc(var(--topo-h) + 6px);
+    width: 38px; height: 38px; min-height: 38px; padding: 0; justify-content: center;
+  }
+  .palco-sorte span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  .montador-painel {
+    position: relative;
+    z-index: 2;
+    padding: 14px var(--gutter) 28px;
+    gap: 10px;
+    border-right: 0;
+    overflow: visible;
+  }
+  .montador-kicker { display: none; }
+  .montador-cabeca h2 { font-size: clamp(20px, 5.6vw, 26px); max-width: none; }
+  .montador-total { font-size: 20px; }
+  .montador-total small { display: none; }
+  .etapas button { min-height: 36px; padding: 4px 2px 12px; font-size: 12.5px; }
+  .etapa-corpo { gap: 10px; }
+  .etapa-titulo h3 { font-size: 17px; flex: none; white-space: nowrap; }
+  .etapa-titulo p { font-size: 12px; text-align: right; }
+  .opcoes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .opcao { padding: 10px 10px; gap: 4px; border-radius: 12px; }
+  .opcao-ico { width: 26px; height: 26px; border-radius: 7px; }
+  .opcao-ico svg { width: 14px; height: 14px; }
+  .opcao-nome { font-size: 13.5px; }
+  .opcao-preco { font-size: 10px; }
+  .opcao-detalhe { display: none; }
+  .opcao-marca { top: 8px; right: 8px; width: 18px; height: 18px; }
+  .etapa-nav { margin-top: 2px; }
+  .etapa-nav .botao { min-height: 44px; padding: 8px 14px; font-size: 14px; }
+  .montador-rodape { padding-top: 10px; font-size: 11.5px; }
+
   .perguntas-grade, .visita-grade { grid-template-columns: minmax(0, 1fr); }
   .perguntas-cabeca { position: static; }
   .rodape-grade { grid-template-columns: 1fr 1fr; }
@@ -764,9 +831,6 @@ html[data-topo="gelo"] .botao--topo, html[data-topo="ciano"] .botao--topo { --b-
   .momento { bottom: clamp(28px, 5svh, 52px); left: var(--gutter); right: var(--gutter); width: auto; }
   .momento .acoes .botao { flex: 1 1 100%; }
   .cine-guia { display: none; }
-  .opcoes { grid-template-columns: 1fr; }
-  .hud-barras { grid-template-columns: 1fr; gap: 10px; }
-  .hud-sessao { padding: 14px 16px; }
   .form { grid-template-columns: minmax(0, 1fr); }
   .frase { height: 220svh; }
   .frase-grande { font-size: min(11.5vw, 11svh); max-width: none; }
